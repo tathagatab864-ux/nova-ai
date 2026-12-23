@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nova AI</title>
+
+  <style>
+    body {
+      background: #101827;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 30px 15px;
+    }
+
+    h1 {
+      color: #38bdf8;
+    }
+
+    input {
+      padding: 15px;
+      width: 70%;
+      border-radius: 10px;
+      border: none;
+    }
+
+    button {
+      padding: 15px;
+      background: #38bdf8;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🤖 Nova AI</h1>
+  <p>আপনার স্মার্ট AI Assistant</p>
+
+ <input type="text" id="userInput" placeholder="Ask Nova AI...">
+
+<button onclick="sendMessage()">Send ➤</button>
+
+<div id="chatBox"></div>
+
+ <script>
+function sendMessage() {
+
+    let input = document.getElementById("userInput");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    let user = document.createElement("p");
+    user.textContent = "You: " + message;
+    chatBox.appendChild(user);
+
+    let text = message.toLowerCase();
+
+    let reply = "Sorry! I don't understand yet.";
+
+    // English
+    if (text.includes("hello") || text.includes("hi")) {
+        reply = "Hello! I am Nova AI 🤖";
+    }
+
+    else if (text.includes("your name")) {
+        reply = "My name is Nova AI ❤️";
+    }
+
+    else if (text.includes("how are you")) {
+        reply = "I'm fine! How can I help you?";
+    }
+
+    // Bengali
+    else if (text.includes("নমস্কার")) {
+        reply = "নমস্কার! আমি Nova AI 🤖";
+    }
+
+    else if (text.includes("তোমার নাম")) {
+        reply = "আমার নাম Nova AI ❤️";
+    }
+
+    else if (text.includes("কেমন আছো")) {
+        reply = "আমি ভালো আছি! তুমি কেমন আছো?";
+    }
+
+    // Hindi
+    else if (text.includes("नमस्ते")) {
+        reply = "नमस्ते! मैं Nova AI हूँ 🤖";
+    }
+
+    else if (text.includes("तुम्हारा नाम")) {
+        reply = "मेरा नाम Nova AI है ❤️";
+    }
+
+    else if (text.includes("कैसे हो")) {
+        reply = "मैं ठीक हूँ! आप कैसे हैं?";
+    }
+
+    let ai = document.createElement("p");
+    ai.textContent = "Nova AI: " + reply;
+    chatBox.appendChild(ai);
+
+    input.value = "";
+}
+</script>
+function sendMessage() {
+    let input = document.getElementById("userInput");
+    let message = input.value.trim();
+
+    if (message === "") return;
+
+    let chatBox = document.getElementById("chatBox");
+
+    let user = document.createElement("p");
+    user.textContent = "You: " + message;
+    chatBox.appendChild(user);
+
+    let reply = "আমি Nova AI 🤖। তোমার প্রশ্নটি বুঝতে পারিনি।";
+
+    if (message.toLowerCase().includes("hello")) {
+        reply = "Hello! আমি Nova AI 🤖";
+    }
+
+    if (message.includes("তোমার নাম")) {
+        reply = "আমার নাম Nova AI ❤️";
+    }
+    if (message.toLowerCase().includes("how are you")) {
+    reply = "I am fine! How are you? 😊";
+}
+
+if (message.toLowerCase().includes("namaste")) {
+    reply = "नमस्ते! मैं नोवा एआई हूँ। 😊❤️";
+}
+
+
+
+if (message.includes("কেমন আছো")) {
+    reply = "আমি ভালো আছি বন্ধু! তুমি কেমন আছো? 😊";
+}
+
+    let ai = document.createElement("p");
+    ai.textContent = "Nova AI: " + reply;
+    chatBox.appendChild(ai);
+
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
